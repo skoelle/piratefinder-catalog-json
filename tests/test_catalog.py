@@ -15,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from converter import piratefinder_catalog as pc
-from converter import release_notes
+from converter import release_notes, status
 
 SCHEMA = """
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
@@ -222,6 +222,51 @@ class ReleaseNotesTests(unittest.TestCase):
         self.assertIn("piratefinder-catalog-all.json.gz", text)
         self.assertIn("piratefinder-catalog-atari-st.json.gz", text)
         self.assertIn("CC BY-NC-SA 4.0", text)
+
+
+class StatusTests(unittest.TestCase):
+    def test_build_keeps_public_metadata_and_run_url(self) -> None:
+        payload = {
+            "schema": 1,
+            "generated_at": "2026-10-24T12:34:16Z",
+            "converter": {"name": "piratefinder-catalog-json", "version": "0.1.0"},
+            "source": {
+                "repo": "peteclarke-del/PirateFinder",
+                "tag": "catalogue-2026-10-19",
+                "commit": "abc123",
+                "asset": "catalogue-layout3.sqlite.gz",
+                "sha256": "f" * 64,
+                "released_at": "2026-10-19T04:17:00Z",
+                "fetched_at": "2026-10-24T12:30:00Z",
+                "internal": "not-copied",
+            },
+            "licence": {"id": "CC-BY-NC-SA-4.0"},
+            "unofficial": True,
+            "assets": {
+                "all": {
+                    "file": "piratefinder-catalog-all.json.gz",
+                    "size": 1234,
+                    "sha256": "a" * 64,
+                    "counts": {"disks": 10, "media": 20, "trivia": 30},
+                    "extra": "not-copied",
+                }
+            },
+        }
+        result = status.build(
+            payload,
+            run_url="https://github.com/skoelle/x/actions/runs/1",
+            updated_at="2026-12-25T00:00:00Z",
+        )
+        self.assertEqual(result["updated_at"], "2026-12-25T00:00:00Z")
+        self.assertEqual(result["source"]["tag"], "catalogue-2026-10-19")
+        self.assertNotIn("internal", result["source"])
+        self.assertEqual(result["assets"]["all"]["sha256"], "a" * 64)
+        self.assertEqual(result["assets"]["all"]["counts"]["disks"], 10)
+        self.assertNotIn("extra", result["assets"]["all"])
+        self.assertEqual(
+            result["workflow_run"],
+            "https://github.com/skoelle/x/actions/runs/1",
+        )
 
 
 if __name__ == "__main__":

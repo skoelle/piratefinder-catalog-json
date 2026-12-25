@@ -141,6 +141,12 @@ JSON. The raw SQLite database is never published. `published_at` stays the
 first creation time; use `latest.json` → `generated_at` / `source.tag` (and the
 asset SHA-256) to detect a newer dataset.
 
+The workflow also maintains a small `status.json` in the repository root with
+the same public release metadata (source tag, asset sizes/SHA-256, counts and
+the workflow run URL). It is committed at most once every 30 days, which keeps
+the scheduled workflow active despite GitHub disabling schedules after 60 days
+without repository activity.
+
 ## Licence
 
 - **Code:** MIT — see `LICENSE`.

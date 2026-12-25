@@ -76,3 +76,26 @@ jobs:
             --title "Catalogue JSON (latest)" \
             --notes-file "$RUNNER_TEMP/release-notes.md" \
             --prerelease
+
+      - name: Refresh repository status heartbeat
+        if: github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          python -m converter.status dist/latest.json "$RUNNER_TEMP/status.json" "$url"
+          age=$(( $(date +%s) - $(git log -1 --format=%ct) ))
+          if [ "$age" -lt $((30 * 86400)) ] && [ -f status.json ]; then
+            echo "Last commit is ${age}s old; heartbeat not needed."
+            exit 0
+          fi
+          cp "$RUNNER_TEMP/status.json" status.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status.json
+          if git diff --cached --quiet; then
+            echo "status.json unchanged; skipping commit."
+            exit 0
+          fi
+          git commit -m "chore: refresh status heartbeat [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
