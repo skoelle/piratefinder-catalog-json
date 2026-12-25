@@ -1,0 +1,76 @@
+{
+ "schema": 1,
+ "updated_at": "2026-12-25T21:05:23Z",
+ "generated_at": "2026-12-25T21:05:07Z",
+ "converter": {
+  "name": "piratefinder-catalog-json",
+  "version": "0.1.0"
+ },
+ "source": {
+  "repo": "peteclarke-del/PirateFinder",
+  "tag": "catalogue-2026-11-09",
+  "commit": "main",
+  "asset": "catalogue-layout3.sqlite.gz",
+  "sha256": "c5241029719f3a1abb090be33bb32ae691041282f92d3d983aa7bb869db76c7e",
+  "released_at": "2026-12-21T18:27:25Z",
+  "fetched_at": "2026-12-25T21:04:48Z"
+ },
+ "licence": {
+  "id": "CC-BY-NC-SA-4.0",
+  "name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+  "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "attribution": "PirateFinder catalogue by Pete Clarke and contributors; includes Atari Legend data and other sources listed in the catalogue's sources table. See NOTICE."
+ },
+ "unofficial": true,
+ "assets": {
+  "all": {
+   "file": "piratefinder-catalog-all.json.gz",
+   "size": 19845646,
+   "sha256": "11bdd4e25985ceefd9373dbd123212cf875993d1fafa07f5b6ee3f43d5520f84",
+   "counts": {
+    "sources": 16,
+    "series": 1395,
+    "crews": 2198,
+    "disks": 61801,
+    "contents": 117715,
+    "images": 82629,
+    "media": 207326,
+    "trivia": 20847,
+    "links": 27859
+   }
+  },
+  "atari-st": {
+   "file": "piratefinder-catalog-atari-st.json.gz",
+   "size": 6989520,
+   "sha256": "c3cd114a95d21a98fb8c762587da113e84e3389a1470f08214c36ba61dd6798c",
+   "counts": {
+    "sources": 16,
+    "series": 463,
+    "crews": 532,
+    "disks": 23783,
+    "contents": 48262,
+    "images": 28651,
+    "media": 78722,
+    "trivia": 11049,
+    "links": 17983
+   }
+  },
+  "amiga": {
+   "file": "piratefinder-catalog-amiga.json.gz",
+   "size": 12763006,
+   "sha256": "8bdb1a7e7ce2008c1126a00fd5ffe4ebfbd66cc3ccb04ba36a6a6b241f138f3f",
+   "counts": {
+    "sources": 16,
+    "series": 932,
+    "crews": 1666,
+    "disks": 38018,
+    "contents": 69453,
+    "images": 53978,
+    "media": 128604,
+    "trivia": 9798,
+    "links": 9876
+   }
+  }
+ },
+ "workflow_run": "https://github.com/skoelle/piratefinder-catalog-json/actions/runs/51847786356"
+}
